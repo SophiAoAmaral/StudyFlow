@@ -12,25 +12,18 @@ export const Login = () => {
         const [showPassword, setShowPassword] = useState(false)
     
         async function handleSubmit(e) {
-            e.preventDefault();
-            setMessage("");
-            setLoading(true);
-    
-            try{
-                const data = await login(email, password);
-    
-                if(data.session){
-                    setMessage("Entrou na conta");
-                }else {
-            setMessage(
-              "Cadastro realizado! Verifique seu e-mail para confirmar a conta."
-            );
+          e.preventDefault();
+          setMessage("");
+          setLoading(true);
+
+          try {
+            const data = await login(email, password);
+            navigate("/dashboard", { replace: true });
+          } catch (err) {
+            setError(err.message || "E-mail ou senha incorretos.");
+          } finally {
+            setLoading(false);
           }
-            }catch(err){
-                setMessage(err.message);
-            }finally {
-          setLoading(false);
-        }
         }
     
   return (

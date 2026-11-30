@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import { register } from '../../services/auth';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { ChevronLeft } from 'lucide-react';
+import { supabase } from '../../services/supabase';
+
 
 export const Cadastro = () => {
     const [email, setEmail] = useState("");
@@ -9,28 +11,38 @@ export const Cadastro = () => {
     const [message, setMessage] = useState("");
     const [name, setName] = useState("");
     const [loading, setLoading] = useState(false);
-     const [showPassword, setShowPassword] = useState(false)
+     const [showPassword, setShowPassword] = useState(false);
+     const navigate = useNavigate();
 
     async function handleSubmit(e) {
-        e.preventDefault();
-        setMessage("");
-        setLoading(true);
+      e.preventDefault();
 
-        try{
-            const data = await register(name.trim(), email.trim(), password);
+      setMessage("");
+      setLoading(true);
 
-            if(data.session){
-                setMessage("Conta criada com sucesso!");
-            }else {
-        setMessage(
-          "Cadastro realizado! Verifique seu e-mail para confirmar a conta."
+      try {
+        const data = await register(
+          name.trim(),
+          email.trim().toLowerCase(),
+          password,
         );
+
+        if (data.user) {
+          if (data.session) {
+            await supabase.auth.signOut();
+          }
+
+          navigate("/", { replace: true });
+        }
+      } catch (err) {
+        if (err.message === "User already registered") {
+          setMessage("Este e-mail já possui uma conta. Faça login.");
+        } else {
+          setMessage(err.message);
+        }
+      } finally {
+        setLoading(false);
       }
-        }catch(err){
-            setMessage(err.message);
-        }finally {
-      setLoading(false);
-    }
     }
 
 

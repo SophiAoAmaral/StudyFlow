@@ -1,0 +1,75 @@
+import React from 'react'
+import { useEffect, useState } from "react";
+import { supabase } from '../../../services/supabase';
+import { Bell, Plus } from "lucide-react";
+import { useNavigate } from 'react-router';
+
+
+export const DashboardHeader = () => {
+          const [user, setUser] = useState(null);
+          const navigate = useNavigate()
+
+          useEffect(() => {
+            async function buscarUsuario() {
+              const { data, error } = await supabase.auth.getUser();
+
+              if (!error) {
+                setUser(data.user);
+              }
+            }
+
+            buscarUsuario();
+          }, []);
+
+          const nome = user?.user_metadata?.full_name || "Estudante";
+
+          function obterSaudacao() {
+            const hora = new Date().getHours();
+
+            if (hora < 12) return "Bom dia";
+            if (hora < 18) return "Boa tarde";
+
+            return "Boa noite";
+          }
+
+          const dataAtual = new Intl.DateTimeFormat("pt-BR", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          }).format(new Date());
+
+
+          return (
+            <header className='flex gap-4 md:justify-between md:items-center'>
+              <div>
+                  <h1 className="text-2xl font-bold text-gray-800">
+                    {obterSaudacao()}, {nome}
+                  </h1>
+                  <p className="mt-1 text-sm text-gray-500 ">
+                    <span className='capitalize'>{dataAtual}</span> · Continue evoluindo nos seus estudos.
+                  </p>
+              </div>
+
+               <div className="flex items-center gap-3">
+
+        <button
+          type="button"
+          aria-label="Notificações"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 bg-white hover:bg-gray-50"
+        >
+          <Bell size={18} />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate("/tarefas")}
+          className="flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
+        >
+          <Plus size={17} />
+          Nova tarefa
+        </button>
+
+      </div>
+            </header>
+          );
+}
