@@ -231,3 +231,28 @@ const getCompletedTasks = async (userId, start, end) => {
 
   return count ?? 0;
 };
+
+
+export const getUpcomingTasks = async () => {
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) {
+    throw new Error("Usuário não autenticado");
+  }
+
+  const { data, error } = await supabase
+    .from("tasks")
+    .select(
+      `*,
+      subjects (name)`,
+    )
+    .eq("user_id", user.id)
+    .neq("status", "completed")
+    .order("due_date", { ascending: true })
+    .limit(4);
+
+  if (error) throw error;
+
+  return data;
+};
