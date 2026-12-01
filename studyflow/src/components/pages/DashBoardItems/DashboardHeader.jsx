@@ -50,7 +50,7 @@ export const DashboardHeader = () => {
                   </p>
               </div>
 
-               <div className="flex flex-col items-center gap-3">
+               <div className="flex flex-col md:flex-row items-center gap-3">
 
         <button
           type="button"

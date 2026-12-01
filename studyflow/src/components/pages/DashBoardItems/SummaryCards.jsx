@@ -23,7 +23,7 @@ export const SummaryCards = () => {
 
         loadSummary()
     },[]);
-    if(loading) return <p>Carregando resumo...</p>
+    if(loading) return <p className='text-center mt-15 text-xl'>Carregando resumo...</p>
     if (error) return <p>{error}</p>;
 
     const cards = [
