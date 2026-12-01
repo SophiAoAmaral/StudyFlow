@@ -10,9 +10,9 @@ export const AuthLayout = () => {
 
   
   <section className="bg-primary-50 flex ">
-    <div className=" md:w-[600px] ml-70 p-15 flex flex-col gap-3">
+    <div className=" md:w-[600px] md:ml-70 md:p-15 p-7 flex flex-col gap-3">
 
-      <img src="/logo.png" alt="logo-studyflow" className='w-70'/>
+      <img src="/logo.png" alt="logo-studyflow" className='w-70 self-center md:self-start'/>
 
       <span className='text-primary font-bold text-sm '>Organização de estudos para quem quer constância</span>
 
@@ -48,7 +48,7 @@ export const AuthLayout = () => {
   </section>
 
   <section className="bg-[#F8F9FC]">
-    <div className="w-full max-w-[800px] mr-auto  p-15">
+    <div className="w-full md:max-w-[800px] mr-auto  md:p-15 p-7">
       <Outlet />
     </div>
   </section>

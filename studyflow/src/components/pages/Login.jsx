@@ -27,13 +27,13 @@ export const Login = () => {
         }
     
   return (
-    <main className="mt-20 ml-20 flex flex-col gap-5 w-[400px]">
+    <main className="md:mt-20 md:ml-20 mt-5 flex flex-col gap-5 md:w-[400px]">
       <form onSubmit={handleSubmit}>
-        <h1 className="text-4xl font-bold">Entrar no StudyFlow</h1>
-        <p className="text-lg text-black/50 mt-3">
+        <h1 className="md:text-4xl text-2xl text-center  md:text-start font-bold">Entrar no StudyFlow</h1>
+        <p className="text-lg text-black/50 mt-3 text-center md:text-start">
           Que bom ter você de volta. Continue de onde parou.
         </p>
-        <div className="flex flex-col gap-3 mt-8">
+        <div className="flex flex-col gap-3 md:mt-8">
           <div className="flex flex-col">
             <label htmlFor="email">Email</label>
             <input

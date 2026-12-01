@@ -89,7 +89,7 @@ export const MainLayout = () => {
 
         </aside>
 
-        <main className="flex-1 min-w-0 p-8">
+        <main className="flex-1 min-w-0 p-8 bg-primary-100/30">
         <Outlet />
       </main>
     </div>
