@@ -256,3 +256,29 @@ export const getUpcomingTasks = async () => {
 
   return data;
 };
+
+export const getLastStudySession = async () => {
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) {
+    throw new Error("Usuário não autenticado");
+  }
+
+  const { data, error } = await supabase
+    .from("study_sessions")
+    .select(`
+      *,
+      subjects (
+        name
+      )
+    `)
+    .eq("user_id", user.id)
+    .order("studied_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  return data;
+};
