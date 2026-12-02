@@ -63,15 +63,7 @@ export const getSubjects = async () => {
   });
 };
 
-  const openTasks = subject.tasks.filter(
-    (task) => task.status !== "completed"
-  ).length;
-
-  return {
-    ...subject,
-    studyMinutes,
-    openTasks
-  };
+;
 
 
 
