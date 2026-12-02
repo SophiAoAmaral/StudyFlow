@@ -1,34 +1,67 @@
 import { supabase } from "./supabase";
 
 export const getSubjects = async () => {
-    const {data: {user}, error: authError} = await supabase.auth.getUser();
-     if (authError || !user) {
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !user) {
     throw new Error("Usuário não autenticado");
   }
-    const { data, error } = await supabase
-        .from("subjects")
-        .select(`
-            *,
-            tasks (
-              id,
-              status
-            ),
-            study_sessions (
-              duration_minutes,
-              studied_at
-            )
-          `)
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
 
-    if (error) throw error;
+  const { data, error } = await supabase
+    .from("subjects")
+    .select(`
+      *,
+      tasks (
+        id,
+        status
+      ),
+      study_sessions (
+        duration_minutes,
+        studied_at
+      )
+    `)
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
 
-    return data.map((subject) => {
+  if (error) throw error;
 
-  const studyMinutes = subject.study_sessions.reduce(
-    (total, session) => total + session.duration_minutes,
-    0
-  );
+  return data.map((subject) => {
+
+    const studyMinutes = subject.study_sessions.reduce(
+      (total, session) => total + session.duration_minutes,
+      0
+    );
+
+    const openTasks = subject.tasks.filter(
+      (task) => task.status !== "completed"
+    ).length;
+
+
+    const targetMinutes = subject.target_hours * 60;
+
+    const progress = targetMinutes > 0
+      ? Math.round((studyMinutes / targetMinutes) * 100)
+      : 0;
+
+
+    const lastSession = subject.study_sessions.length > 0
+      ? [...subject.study_sessions].sort(
+          (a, b) => new Date(b.studied_at) - new Date(a.studied_at)
+        )[0].studied_at
+      : null;
+
+
+    return {
+      ...subject,
+      studyMinutes,
+      openTasks,
+      progress,
+      lastSession
+    };
+
+  });
+};
 
   const openTasks = subject.tasks.filter(
     (task) => task.status !== "completed"
@@ -40,8 +73,7 @@ export const getSubjects = async () => {
     openTasks
   };
 
-});
-}
+
 
 export const createSubject = async (subject) => {
      const {data: {user}, error: authError} = await supabase.auth.getUser();
