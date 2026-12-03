@@ -1,0 +1,26 @@
+import React from 'react'
+import { Bell, Plus } from "lucide-react";
+
+export const TaskHeader = () => {
+  return (
+    <header className="flex gap-4 md:justify-between md:items-center">
+      <div>
+        <h1 className="text-2xl font-bold text-gray-800">Minhas Tarefas</h1>
+        <p className="mt-1 text-sm text-gray-500 ">
+         
+        </p>
+      </div>
+
+      <div className="flex flex-col md:flex-row items-center gap-3">
+        <button
+          type="button"
+          //onClick={}
+          className="flex cursor-pointer items-center gap-2 rounded-xl text-white bg-primary px-4 py-2.5 text-sm font-medium 0 hover:bg-primary/50"
+        >
+          <Plus size={17} />
+         Adicionar tarefa
+        </button>
+      </div>
+    </header>
+  )
+}
