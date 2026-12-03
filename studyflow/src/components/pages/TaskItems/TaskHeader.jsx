@@ -1,13 +1,32 @@
 import React from 'react'
-import { Bell, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 
-export const TaskHeader = () => {
+
+  export const TaskHeader = ({tasks}) => {
+
+    const openTasks = tasks.filter(
+      (task) => task.status !== "completed",
+    ).length;
+
+    const completedTasks = tasks.filter(
+      (task) => task.status === "completed",
+    ).length;
+    
+    const today = new Date().toLocaleDateString("pt-BR");
+
+    const dueToday = tasks.filter(
+      (task) =>
+        task.due_date &&
+        task.status !== "completed" &&
+        new Date(task.due_date).toLocaleDateString("pt-BR") === today,
+    ).length;
   return (
     <header className="flex gap-4 md:justify-between md:items-center">
       <div>
         <h1 className="text-2xl font-bold text-gray-800">Minhas Tarefas</h1>
-        <p className="mt-1 text-sm text-gray-500 ">
-         
+        <p className="mt-1 text-sm text-gray-500">
+          {openTasks} em aberto · {dueToday} com prazo hoje · {completedTasks}{" "}
+          concluídas
         </p>
       </div>
 
@@ -18,9 +37,9 @@ export const TaskHeader = () => {
           className="flex cursor-pointer items-center gap-2 rounded-xl text-white bg-primary px-4 py-2.5 text-sm font-medium 0 hover:bg-primary/50"
         >
           <Plus size={17} />
-         Adicionar tarefa
+          Adicionar tarefa
         </button>
       </div>
     </header>
-  )
+  );
 }
