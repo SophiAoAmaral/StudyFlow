@@ -23,10 +23,10 @@ export const SubjectsHeader = ({onAddSubject}) => {
   loadSummary();
 }, []);
   return (
-    <header className="flex gap-4 md:justify-between md:items-center">
-      <div>
+    <header className="flex  flex-wrap  gap-4 md:justify-between md:items-center">
+      <div className='text-center'>
         <h1 className="text-2xl font-bold text-gray-800">Minhas Matérias</h1>
-        <p className="mt-1 text-sm text-gray-500 ">
+        <p className="mt-1  ml-10 md:ml-0 text-sm text-gray-500 ">
           {loading
             ? "Carregando..."
             : error
@@ -35,7 +35,7 @@ export const SubjectsHeader = ({onAddSubject}) => {
         </p>
       </div>
 
-      <div className="flex flex-col md:flex-row items-center gap-3">
+      <div className="flex flex-col md:flex-row items-center gap-3 m-auto">
         <button
           type="button"
           onClick={onAddSubject}

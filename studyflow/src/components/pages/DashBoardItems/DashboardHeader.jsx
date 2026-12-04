@@ -40,7 +40,7 @@ export const DashboardHeader = () => {
 
 
           return (
-            <header className='flex gap-4 md:justify-between md:items-center'>
+            <header className='flex flex-wrap gap-4 justify-between items-center text-center '>
               <div>
                   <h1 className="text-2xl font-bold text-gray-800">
                     {obterSaudacao()}, {nome}
@@ -50,26 +50,26 @@ export const DashboardHeader = () => {
                   </p>
               </div>
 
-               <div className="flex flex-col md:flex-row items-center gap-3">
+               <div className="flex flex-row items-center gap-3 justify-center m-auto md:m-0">
+       
+                <button
+                  type="button"
+                  aria-label="Notificações"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 bg-white hover:bg-gray-50"
+                >
+                  <Bell size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/tarefas")}
+                  className="flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
+                >
+                  <Plus size={17} />
+                  Nova tarefa
+                </button>
+              </div>
 
-        <button
-          type="button"
-          aria-label="Notificações"
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 bg-white hover:bg-gray-50"
-        >
-          <Bell size={18} />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate("/tarefas")}
-          className="flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
-        >
-          <Plus size={17} />
-          Nova tarefa
-        </button>
-
-      </div>
+   
             </header>
           );
 }

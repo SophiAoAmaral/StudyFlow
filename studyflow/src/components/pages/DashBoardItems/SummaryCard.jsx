@@ -2,7 +2,7 @@ import React from 'react'
 
 export const SummaryCard = ({title, value, description, icon:Icon, iconColor, iconBackground}) => {
   return (
-    <div className='flex flex-col border border-black/10 md:w-100 p-5 gap-2 bg-white rounded-2xl shadow-2xs'>
+    <div className='flex flex-col border border-black/10 md:w-100 p-5 gap-2 bg-white rounded-2xl shadow-2xs mt-5 md:mt-0'>
         <div className='flex items-center gap-2'>
             <div className={`${iconBackground} p-2 rounded-2xl`} >
                 <Icon size={20} className={iconColor} />

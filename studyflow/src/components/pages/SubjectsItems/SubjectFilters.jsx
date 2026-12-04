@@ -19,7 +19,7 @@ export const SubjectFilters = ({search, setSearch, sortBy, setSortBy}) => {
              className='w-full min-w-0 outline-none text-sm bg-transparent'/>
         </div>
 
-        <div className='flex items-center gap-2 flex-wrap'>
+        <div className='flex items-center gap-2 flex-wrap mt-5'>
             <span className="text-sm text-gray-500">Ordenar por</span>
 
             {options.map((option) => (
@@ -27,7 +27,7 @@ export const SubjectFilters = ({search, setSearch, sortBy, setSortBy}) => {
             key={option.value}
             type="button"
             onClick={() => setSortBy(option.value)}
-            className={`px-4 py-2 rounded-full border text-sm transition-colors ${
+            className={`px-2 md:px-4 py-2 rounded-full border text-sm transition-colors ${
                 sortBy === option.value
                 ? "bg-primary/30 text-indigo-700 border-primary"
                 : "bg-white text-gray-600 border-gray-200"

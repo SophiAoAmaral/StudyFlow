@@ -62,7 +62,7 @@ export const SummaryCards = () => {
       },
     ];
   return (
-    <div className='md:flex grid grid-cols-2 gap-5 mt-10'>
+    <div className='flex flex-col md:flex-row mt-5 md:mt-0'>
         {cards.map((card)=>(
             <SummaryCard key={card.title} {...card} />
         ))}

@@ -14,7 +14,7 @@ export const Dashboard = () => {
         <DashboardHeader/>
         <SummaryCards/>
 
-        <section className='grid grid-cols-[70%_auto] gap-5 mt-10'>
+        <section className='grid md:grid-cols-[70%_auto] gap-5 mt-10'>
           <StudyChart/>
           <WeeklyGoals/>
 

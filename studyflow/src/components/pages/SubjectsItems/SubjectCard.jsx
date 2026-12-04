@@ -17,7 +17,7 @@ export const SubjectCard = ({subject, onEdit, onDelete }) => {
   : "Nenhuma";
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-5">
-      <div className="flex items-center gap-3">
+      <div className="flex  items-center gap-3">
         <div
           className="w-12 h-12 rounded-xl flex items-center justify-center font-bold shrink-0"
           style={{
