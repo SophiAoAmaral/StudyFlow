@@ -1,18 +1,27 @@
 import React from "react";
 import { X } from "lucide-react";
 import { useState } from "react";
-import {createTask} from "../../../services/taskServices"
+import {createTask, updateTask, updateTaskStatus} from "../../../services/taskServices"
 
 export const TaskModal = ({ onClose, subjects, initialStatus, onSuccess }) => {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [subjectId, setSubjectId] = useState("");
-  const [dueDate, setDueDate] = useState("");
-  const [status, setStatus] = useState(initialStatus || "pending");
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
+    const [title, setTitle] = useState(task?.title ?? "");
+    const [description, setDescription] = useState(
+    task?.description ?? ""
+    );
+    const [subjectId, setSubjectId] = useState(
+    task?.subject_id ?? ""
+    );
+    const [dueDate, setDueDate] = useState(
+    task?.due_date?.slice(0, 10) ?? ""
+    );
+    const [status, setStatus] = useState(
+    task?.status ?? initialStatus ?? "pending"
+    );
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState("");
+    const isEditing = Boolean(task);
 
-  const handleSubmit = async (e) => {
+const handleSubmit = async (e) => {
   e.preventDefault();
 
   if (saving) return;
@@ -26,31 +35,44 @@ export const TaskModal = ({ onClose, subjects, initialStatus, onSuccess }) => {
 
   setSaving(true);
 
+  const taskData = {
+    title: title.trim(),
+    description: description.trim(),
+    subject_id: subjectId,
+    due_date: dueDate || null,
+    status: status
+  };
+
   try {
-    await createTask({
-      title: title.trim(),
-      description: description.trim(),
-      subject_id: subjectId,
-      due_date: dueDate || null,
-      status: status
-    });
+    if (isEditing) {
+      await updateTask(task.id, taskData);
+
+      if (task.status !== status) {
+        await updateTaskStatus(task.id, status);
+      }
+
+    } else {
+      await createTask(taskData);
+    }
+
+    await onSuccess();
+    onClose();
 
   } catch (error) {
     console.error(error);
-    setError("Não foi possível cadastrar a tarefa.");
-    setSaving(false);
-    return;
-  }
+    setError("Não foi possível salvar a tarefa.");
 
-  await onSuccess();
-  onClose();
-  setSaving(false);
+  } finally {
+    setSaving(false);
+  }
 };
   return (
     <div className="fixed inset-0 z-[60] bg-black/40 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl w-full max-w-lg p-6 shadow-xl max-h-[90dvh] overflow-y-auto">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-gray-800">Nova tarefa</h2>
+          <h2 className="text-xl font-bold text-gray-800">
+            {isEditing ? "Editar tarefa" : "Nova tarefa"}
+          </h2>
 
           <button
             type="button"
@@ -66,7 +88,6 @@ export const TaskModal = ({ onClose, subjects, initialStatus, onSuccess }) => {
           Organize suas atividades e acompanhe seu progresso.
         </p>
         <form className="flex flex-col gap-4 mt-6" onSubmit={handleSubmit}>
-
           <div>
             <label className="text-sm font-medium">Título da tarefa *</label>
 
@@ -79,7 +100,6 @@ export const TaskModal = ({ onClose, subjects, initialStatus, onSuccess }) => {
               required
             />
           </div>
-
 
           <div>
             <label className="text-sm font-medium">Descrição (opcional)</label>
@@ -124,7 +144,6 @@ export const TaskModal = ({ onClose, subjects, initialStatus, onSuccess }) => {
               />
             </div>
 
-       
             <div>
               <label className="text-sm font-medium">Status</label>
 
@@ -138,31 +157,30 @@ export const TaskModal = ({ onClose, subjects, initialStatus, onSuccess }) => {
                 <option value="completed">Concluída</option>
               </select>
             </div>
-            </div>
-            {error && (
-                <p className="text-sm text-red-600">
-                    {error}
-                </p>
-            )}
+          </div>
+          {error && <p className="text-sm text-red-600">{error}</p>}
 
-            <div className="flex gap-3 border-t border-gray-200 pt-4">
-              <button
-                type="button"
-                onClick={onClose}
-                className="border border-gray-200 rounded-lg px-4 py-2 cursor-pointer"
-              >
-                Cancelar
-              </button>
+          <div className="flex gap-3 border-t border-gray-200 pt-4">
+            <button
+              type="button"
+              onClick={onClose}
+              className="border border-gray-200 rounded-lg px-4 py-2 cursor-pointer"
+            >
+              Cancelar
+            </button>
 
-             <button
-                type="submit"
-                disabled={saving}
-                className="bg-primary text-white rounded-lg px-4 py-2 cursor-pointer disabled:opacity-50"
-                >
-                {saving ? "Cadastrando..." : "Adicionar tarefa"}
-             </button>
-            </div>
-          
+            <button
+              type="submit"
+              disabled={saving}
+              className="bg-primary text-white rounded-lg px-4 py-2 cursor-pointer disabled:opacity-50"
+            >
+              {saving
+                ? "Salvando..."
+                : isEditing
+                  ? "Salvar alterações"
+                  : "Adicionar tarefa"}
+            </button>
+          </div>
         </form>
       </div>
     </div>

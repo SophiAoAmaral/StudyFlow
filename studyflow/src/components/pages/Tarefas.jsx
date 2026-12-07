@@ -5,7 +5,7 @@ import { TaskFilters } from "./TaskItems/TaskFilters";
 import { getSubjects } from "../../services/subjectsService";
 import { TaskBoard } from './TaskItems/TaskBoard';
 import { TaskModal } from './TaskItems/TaskModal';
-import { getTasks } from '../../services/taskServices';
+import { getTasks , updateTaskStatus} from '../../services/taskServices';
 
 export const Tarefas = () => {
   const [statusFilter, setStatusFilter] = useState("all");
@@ -18,6 +18,7 @@ export const Tarefas = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [initialStatus, setInitialStatus] = useState("pending");
   const [message, setMessage] = useState("");
+  const [selectedTask, setSelectedTask] = useState(null);
   const loadTasks = async () => {
   try {
     setLoading(true);
@@ -66,14 +67,17 @@ useEffect(() => {
     return matchesStatus && matchesSearch && matchesSubject;
   });
 
-  const handleAddTask = (status = "pending") => {
+const handleAddTask = (status = "pending") => {
+  setSelectedTask(null);
   setInitialStatus(status);
   setIsModalOpen(true);
 };
 
 const handleCloseModal = () => {
   setIsModalOpen(false);
+  setSelectedTask(null);
 };
+
 const handleTaskCreated = async () => {
   setMessage("Tarefa cadastrada com sucesso!");
 
@@ -84,6 +88,50 @@ const handleTaskCreated = async () => {
   }, 3000);
 };
 
+const handleToggleTask = async (task) => {
+  const newStatus = task.status === "completed"
+    ? "pending"
+    : "completed";
+
+  try {
+    await updateTaskStatus(task.id, newStatus);
+
+    await loadTasks();
+
+  } catch (error) {
+    console.error(error);
+    alert("Não foi possível atualizar a tarefa.");
+  }
+};
+
+const handleMoveTask = async (task, newStatus) => {
+
+  if (task.status === newStatus) return;
+
+  try {
+    await updateTaskStatus(task.id, newStatus);
+
+    await loadTasks();
+
+    setMessage(
+      selectedTask
+        ? "Tarefa atualizada com sucesso!"
+        : "Tarefa cadastrada com sucesso!",
+    );
+
+    setTimeout(() => {
+      setMessage("");
+    }, 3000);
+
+  } catch (error) {
+    console.error(error);
+    alert("Não foi possível movimentar a tarefa.");
+  }
+};
+const handleEditTask = (task) => {
+  setSelectedTask(task);
+  setIsModalOpen(true);
+};
 
 
   return (
@@ -108,9 +156,10 @@ const handleTaskCreated = async () => {
         {message}
       </div>
     )}
-      <TaskBoard tasks={filteredTasks} onAddTask={() => handleAddTask()}/>
+      <TaskBoard tasks={filteredTasks} onAddTask={() => handleAddTask()}  onToggleTask={handleToggleTask} onMoveTask={handleMoveTask}  onEditTask={handleEditTask}/>
       {isModalOpen && (
         <TaskModal
+          task={selectedTask}
           onClose={handleCloseModal}
           subjects={subjects}
           initialStatus={initialStatus}

@@ -1,7 +1,7 @@
 import React from 'react'
 import { TaskColumn } from './TaskColumn';
 
-export const TaskBoard = ({tasks, onAddTask }) => {
+export const TaskBoard = ({tasks, onAddTask, onToggleTask, onMoveTask , onEditTask}) => {
     const columns = [
         {
       title: "Pendentes",
@@ -32,7 +32,10 @@ export const TaskBoard = ({tasks, onAddTask }) => {
         <TaskColumn key={column.status}
         column={column}
         tasks={columnTasks}
-        onAddTask={onAddTask} />
+        onAddTask={onAddTask}
+        onToggleTask={onToggleTask}
+        onMoveTask={onMoveTask} 
+        onEditTask={onEditTask}/>
       );
     })}
 

@@ -2,7 +2,7 @@ import React from 'react'
 import { Plus } from "lucide-react";
 import { TaskCard } from './TaskCard';
 
-export const TaskColumn = ({ column, tasks, onAddTask }) => {
+export const TaskColumn = ({ column, tasks, onAddTask ,  onToggleTask, onMoveTask, onEditTask}) => {
   
    return (
      <div className="bg-white  border border-black/10 rounded-xl p-4 min-w-0 min-h-48">
@@ -21,7 +21,7 @@ export const TaskColumn = ({ column, tasks, onAddTask }) => {
 
        <div className="flex flex-col gap-3 mt-4">
          {tasks.map((task) => (
-           <TaskCard key={task.id} task={task} />
+           <TaskCard key={task.id} task={task} onToggleTask={onToggleTask} onMoveTask={onMoveTask} onEditTask={onEditTask}/>
          ))}
        </div>
 

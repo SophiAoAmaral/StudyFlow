@@ -1,7 +1,7 @@
 import React from 'react'
 import { X } from "lucide-react";
 import { useState } from 'react';
-import { createSubject } from '../../../services/subjectsService';
+import { createSubject,updateSubject } from '../../../services/subjectsService';
 
 export const SubjectModal = ({ onClose, onSuccess, subject, isEditing }) => {
     const [name, setName] = useState(subject?.name ?? "");
@@ -9,25 +9,49 @@ export const SubjectModal = ({ onClose, onSuccess, subject, isEditing }) => {
     const [targetHours, setTargetHours] = useState(subject?.target_hours ?? "");
     const [color, setColor] = useState(subject?.color ?? "#6366f1");
     const [saving, setSaving] = useState(false);
+    const [error, setError] = useState("")
     
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-        try {
-            await createSubject({
-            name: name.trim(),
-            professor: professor.trim(),
-            target_hours: Number(targetHours),
-            color: color
-            });
-             await onSuccess();
-             onClose();
+  if (saving) return;
 
-        } catch (error) {
-            console.error(error);
-        }
-        };
+  setSaving(true);
+  setError("");
+
+  const subjectData = {
+    name: name.trim(),
+    professor: professor.trim(),
+    target_hours: Number(targetHours),
+    color: color
+  };
+
+  try {
+
+    if (isEditing) {
+      await updateSubject(subject.id, subjectData);
+    } else {
+      await createSubject(subjectData);
+    }
+
+    await onSuccess();
+
+    onClose();
+
+  } catch (error) {
+    console.error(error);
+
+    setError(
+      isEditing
+        ? "Não foi possível editar a matéria."
+        : "Não foi possível cadastrar a matéria."
+    );
+
+  } finally {
+    setSaving(false);
+  }
+};
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">

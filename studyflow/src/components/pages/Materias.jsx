@@ -94,7 +94,7 @@ const handleDeleteSubject = async (subject) => {
           {message}
         </div>
       )}
-      <SubjectCards subjects={subjects} onEdit={handleEditSubject}   onDelete={handleDeleteSubject}/>
+      <SubjectCards subjects={subjects} onEdit={handleEditSubject}   onDelete={handleDeleteSubject} loading={loading}/>
       {isModalOpen && (
         <SubjectModal
           isEditing={isEditing}

@@ -40,7 +40,7 @@ export const DashboardHeader = () => {
 
 
           return (
-            <header className='flex flex-wrap gap-4 justify-between items-center text-center '>
+            <header className='flex flex-wrap gap-4 justify-between items-center text-center md:text-start'>
               <div>
                   <h1 className="text-2xl font-bold text-gray-800">
                     {obterSaudacao()}, {nome}
