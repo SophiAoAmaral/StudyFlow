@@ -2,7 +2,7 @@ import React from 'react'
 import { Plus } from "lucide-react";
 import { TaskCard } from './TaskCard';
 
-export const TaskColumn = ({ column, tasks, onAddTask ,  onToggleTask, onMoveTask, onEditTask}) => {
+export const TaskColumn = ({ column, tasks, onAddTask ,  onToggleTask, onMoveTask, onEditTask,onDeleteTask}) => {
   
    return (
      <div className="bg-white  border border-black/10 rounded-xl p-4 min-w-0 min-h-48">
@@ -20,9 +20,24 @@ export const TaskColumn = ({ column, tasks, onAddTask ,  onToggleTask, onMoveTas
        </div>
 
        <div className="flex flex-col gap-3 mt-4">
-         {tasks.map((task) => (
-           <TaskCard key={task.id} task={task} onToggleTask={onToggleTask} onMoveTask={onMoveTask} onEditTask={onEditTask}/>
-         ))}
+        {tasks.length === 0 ? (
+            <div className="text-center py-8">
+                <p className="text-sm text-gray-400">
+                Nenhuma tarefa
+                </p>
+            </div>
+            ) : (
+            tasks.map((task) => (
+                <TaskCard
+                key={task.id}
+                task={task}
+                onToggleTask={onToggleTask}
+                onMoveTask={onMoveTask}
+                onEditTask={onEditTask}
+                onDeleteTask={onDeleteTask}
+                />
+            ))
+            )}
        </div>
 
        <button

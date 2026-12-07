@@ -3,7 +3,7 @@ import { X } from "lucide-react";
 import { useState } from "react";
 import {createTask, updateTask, updateTaskStatus} from "../../../services/taskServices"
 
-export const TaskModal = ({ onClose, subjects, initialStatus, onSuccess }) => {
+export const TaskModal = ({task, onClose, subjects, initialStatus, onSuccess }) => {
     const [title, setTitle] = useState(task?.title ?? "");
     const [description, setDescription] = useState(
     task?.description ?? ""

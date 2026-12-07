@@ -1,11 +1,12 @@
 import React from 'react'
 import { TaskHeader } from './TaskItems/TaskHeader'
 import { useState, useEffect } from 'react';
+import { LoaderCircle } from "lucide-react";
 import { TaskFilters } from "./TaskItems/TaskFilters";
 import { getSubjects } from "../../services/subjectsService";
 import { TaskBoard } from './TaskItems/TaskBoard';
 import { TaskModal } from './TaskItems/TaskModal';
-import { getTasks , updateTaskStatus} from '../../services/taskServices';
+import { getTasks , updateTaskStatus, deleteTask} from '../../services/taskServices';
 
 export const Tarefas = () => {
   const [statusFilter, setStatusFilter] = useState("all");
@@ -133,6 +134,30 @@ const handleEditTask = (task) => {
   setIsModalOpen(true);
 };
 
+const handleDeleteTask = async (task) => {
+  const confirmDelete = window.confirm(
+    `Deseja realmente excluir a tarefa "${task.title}"?`
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+    await deleteTask(task.id);
+
+    await loadTasks();
+
+    setMessage("Tarefa excluída com sucesso!");
+
+    setTimeout(() => {
+      setMessage("");
+    }, 3000);
+
+  } catch (error) {
+    console.error(error);
+    alert("Não foi possível excluir a tarefa.");
+  }
+};
+
 
   return (
     <div>
@@ -156,7 +181,31 @@ const handleEditTask = (task) => {
         {message}
       </div>
     )}
-      <TaskBoard tasks={filteredTasks} onAddTask={() => handleAddTask()}  onToggleTask={handleToggleTask} onMoveTask={handleMoveTask}  onEditTask={handleEditTask}/>
+     {loading ? (
+  <div className="flex flex-col items-center justify-center py-20 gap-3">
+    <LoaderCircle
+      size={32}
+      className="animate-spin text-primary"
+    />
+
+    <p className="text-sm text-gray-500">
+      Carregando tarefas...
+    </p>
+  </div>
+) : error ? (
+  <p className="text-center text-red-500 mt-10">
+    Não foi possível carregar as tarefas.
+  </p>
+) : (
+  <TaskBoard
+    tasks={filteredTasks}
+    onAddTask={handleAddTask}
+    onToggleTask={handleToggleTask}
+    onMoveTask={handleMoveTask}
+    onEditTask={handleEditTask}
+    onDeleteTask={handleDeleteTask}
+  />
+)}
       {isModalOpen && (
         <TaskModal
           task={selectedTask}
