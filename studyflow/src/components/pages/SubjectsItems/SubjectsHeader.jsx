@@ -24,7 +24,7 @@ export const SubjectsHeader = ({onAddSubject}) => {
 }, []);
   return (
     <header className="flex  flex-wrap  gap-4 md:justify-between md:items-center">
-      <div className='text-center'>
+      <div className='text-center md:text-start'>
         <h1 className="text-2xl font-bold text-gray-800">Minhas Matérias</h1>
         <p className="mt-1  ml-10 md:ml-0 text-sm text-gray-500 ">
           {loading
@@ -35,7 +35,7 @@ export const SubjectsHeader = ({onAddSubject}) => {
         </p>
       </div>
 
-      <div className="flex flex-col md:flex-row items-center gap-3 m-auto">
+      <div className="flex flex-col md:flex-row items-center gap-3 m-auto md:m-0">
         <button
           type="button"
           onClick={onAddSubject}

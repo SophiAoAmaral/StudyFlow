@@ -2,7 +2,7 @@ import React from 'react'
 import { Plus } from "lucide-react";
 
 
-  export const TaskHeader = ({tasks}) => {
+  export const TaskHeader = ({tasks, onAddTask}) => {
 
     const openTasks = tasks.filter(
       (task) => task.status !== "completed",
@@ -21,7 +21,7 @@ import { Plus } from "lucide-react";
         new Date(task.due_date).toLocaleDateString("pt-BR") === today,
     ).length;
   return (
-    <header className="flex gap-4 md:justify-between md:items-center">
+    <header className="flex gap-4 md:justify-between md:items-center flex-wrap text-center md:text-start ml-10 md:ml-0">
       <div>
         <h1 className="text-2xl font-bold text-gray-800">Minhas Tarefas</h1>
         <p className="mt-1 text-sm text-gray-500">
@@ -30,10 +30,10 @@ import { Plus } from "lucide-react";
         </p>
       </div>
 
-      <div className="flex flex-col md:flex-row items-center gap-3">
+      <div className="flex flex-col md:flex-row items-cente  gap-3 ml-15 md:ml-0">
         <button
           type="button"
-          //onClick={}
+          onClick={onAddTask}
           className="flex cursor-pointer items-center gap-2 rounded-xl text-white bg-primary px-4 py-2.5 text-sm font-medium 0 hover:bg-primary/50"
         >
           <Plus size={17} />

@@ -90,7 +90,7 @@ const handleDeleteSubject = async (subject) => {
         setSortBy={setSortBy}
       />
       {message && (
-        <div className="fixed top-35 left-18 md:left-0 md:right-[40%] z-50 bg-green-600 text-white px-5 py-3 rounded-lg shadow-lg mb-3">
+        <div className="fixed top-35 left-18 md:left-[50%]  z-50 bg-green-600 text-white px-5 py-3 rounded-lg shadow-lg mb-3">
           {message}
         </div>
       )}
