@@ -24,20 +24,22 @@ export const StudySession = () => {
 
   loadSession();
 }, []);
+console.log(session)
 
 if (loading) return <p className='text-center mt-5'>Carregando sessão...</p>;
 
 if (error) return <p>{error}</p>;
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-5">
+    <div className="bg-white rounded-xl border border-gray-200 p-4">
       <h2 className='text-lg font-bold'>Sessão de estudo</h2>
       {session ? (
-        <div>
-          <p>Última sessão</p>
+        <div className='border border-gray-200 rounded-2xl p-2'>
+          <p className='text-sm'>Última sessão</p>
 
-          <h3>{session.subjects?.name ?? "Sem matéria"}</h3>
-
-          <p>{session.duration_minutes} minutos</p>
+          <div className='flex gap-2'>
+            <h2 className='font-medium text-lg'>{session.subjects?.name ?? "Sem matéria"}</h2>
+            <span>{session.duration_minutes} {session.duration_minutes > 1 ? 'minutos' : 'minuto'} </span>
+          </div>
         </div>
       ) : (
         <p className='text-sm text-gray-500 my-2'>Nenhuma sessão registrada</p>

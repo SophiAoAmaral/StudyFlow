@@ -69,8 +69,18 @@ useEffect(() => {
   });
 
 const handleAddTask = (status = "pending") => {
+  const validStatuses = [
+    "pending",
+    "in_progress",
+    "completed"
+  ];
+
   setSelectedTask(null);
-  setInitialStatus(status);
+
+  setInitialStatus(
+    validStatuses.includes(status) ? status : "pending"
+  );
+
   setIsModalOpen(true);
 };
 

@@ -33,7 +33,7 @@ import { Plus } from "lucide-react";
       <div className="flex flex-col md:flex-row items-cente  gap-3 ml-15 md:ml-0">
         <button
           type="button"
-          onClick={onAddTask}
+          onClick={() => onAddTask("pending")}
           className="flex cursor-pointer items-center gap-2 rounded-xl text-white bg-primary px-4 py-2.5 text-sm font-medium 0 hover:bg-primary/50"
         >
           <Plus size={17} />

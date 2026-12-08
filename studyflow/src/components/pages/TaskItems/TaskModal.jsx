@@ -14,8 +14,18 @@ export const TaskModal = ({task, onClose, subjects, initialStatus, onSuccess }) 
     const [dueDate, setDueDate] = useState(
     task?.due_date?.slice(0, 10) ?? ""
     );
+      const validStatuses = [
+      "pending",
+      "in_progress",
+      "completed"
+    ];
+
     const [status, setStatus] = useState(
-    task?.status ?? initialStatus ?? "pending"
+      validStatuses.includes(task?.status)
+        ? task.status
+        : validStatuses.includes(initialStatus)
+          ? initialStatus
+          : "pending"
     );
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
@@ -42,6 +52,7 @@ const handleSubmit = async (e) => {
     due_date: dueDate || null,
     status: status
   };
+
 
   try {
     if (isEditing) {

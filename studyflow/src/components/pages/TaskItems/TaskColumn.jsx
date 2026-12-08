@@ -44,7 +44,7 @@ export const TaskColumn = ({ column, tasks, onAddTask ,  onToggleTask, onMoveTas
          type="button"
          className="flex items-center justify-center gap-2 w-full mt-4 p-3 border border-dashed border-gray-300 rounded
          -lg text-sm text-gray-500 hover:bg-gray-200 cursor-pointer"
-         onClick={onAddTask}
+         onClick={() => onAddTask(column.status)}
        >
          <Plus size={16} />
          Adicionar tarefa

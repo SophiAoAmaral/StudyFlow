@@ -84,7 +84,7 @@ if (error) return <p>{error}</p>;
           {tasks.map((task) => (
             <div
               key={task.id}
-              className="flex items-center gap-3 py-3 border-b border-gray-100 last:border-b-0"
+              className="flex items-center gap-3 py-3 border px-4 border-gray-100 rounded-2xl"
             >
               <Square size={18} className="text-gray-400 shrink-0" />
 
@@ -98,13 +98,7 @@ if (error) return <p>{error}</p>;
                 </p>
               </div>
 
-              <span
-                className={`text-xs px-2 py-1 rounded-md shrink-0 ${getDueDateColor(
-                  task.due_date,
-                )}`}
-              >
-                {formatDueDate(task.due_date)}
-              </span>
+            
             </div>
           ))}
         </div>

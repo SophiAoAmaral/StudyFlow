@@ -1,9 +1,4 @@
-import {
-  Play,
-  Pause,
-  Square,
-  RotateCcw
-} from "lucide-react";
+import {Play, Pause, Square, RotateCcw, LoaderCircle} from "lucide-react";
 
 export const TimerClock = ({
   selectedSubject,
@@ -13,7 +8,8 @@ export const TimerClock = ({
   onStart,
   onPause,
   onFinish,
-  onCancel
+  onCancel,
+  saving
 }) => {
 
   const formatTime = (totalSeconds) => {
@@ -61,7 +57,6 @@ export const TimerClock = ({
           className="w-full h-full -rotate-90"
         >
 
-          {/* Círculo de fundo */}
 
           <circle
             cx="125"
@@ -71,9 +66,6 @@ export const TimerClock = ({
             stroke="#f0f1f3"
             strokeWidth="8"
           />
-
-          {/* Círculo de progresso */}
-
           <circle
             cx="125"
             cy="125"
@@ -87,8 +79,6 @@ export const TimerClock = ({
             className="transition-all duration-500"
           />
 
-          {/* Indicador inicial */}
-
           <circle
             cx="241"
             cy="125"
@@ -98,7 +88,6 @@ export const TimerClock = ({
 
         </svg>
 
-        {/* Conteúdo central */}
 
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
 
@@ -132,8 +121,6 @@ export const TimerClock = ({
 
       </div>
 
-      {/* Botões de controle */}
-
       <div className="flex flex-wrap justify-center gap-3">
 
         {!isRunning ? (
@@ -141,7 +128,7 @@ export const TimerClock = ({
           <button
             type="button"
             onClick={onStart}
-            disabled={!selectedSubject}
+            disabled={!selectedSubject || saving}
             className="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Play size={16} />
@@ -170,10 +157,16 @@ export const TimerClock = ({
             <button
               type="button"
               onClick={onFinish}
-              className="flex items-center gap-2 bg-green-600 text-white px-5 py-3 rounded-xl cursor-pointer"
+              disabled={saving}
+              className="flex items-center gap-2 bg-green-600 text-white px-5 py-3 rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Square size={15} />
-              Finalizar
+              {saving ? (
+                <LoaderCircle size={16} className="animate-spin" />
+              ) : (
+                <Square size={15} />
+              )}
+
+              {saving ? "Salvando..." : "Finalizar"}
             </button>
 
             <button

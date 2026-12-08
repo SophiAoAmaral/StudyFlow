@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import { getSubjects } from "../../services/subjectsService";
 import { TimerSubjectSelector } from './Cronometro/TimerItems/TimerSubjectSelector';
 import { TimerNotes } from './Cronometro/TimerItems/TimerNotes';
+import { createStudySession } from '../../services/studySessionsService';
 
 export const Cronometro = () => {
   const [subjects, setSubjects] = useState([]);
@@ -18,6 +19,9 @@ export const Cronometro = () => {
   const [startTime, setStartTime] = useState(null);
   const [accumulatedTime, setAccumulatedTime] = useState(0);
   const [notes, setNotes] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
+  const [sessionError, setSessionError] = useState("");
 
   const loadSubjects = async () =>{
     try{
@@ -85,8 +89,12 @@ const handleCancel = () => {
   resetTimer();
 };
 
-const handleFinish = () => {
-  if (!hasStarted) return;
+const handleFinish = async () => {
+   console.log("Botão finalizar foi acionado");
+  if (!hasStarted || !selectedSubject || saving) return;
+
+  setSessionError("");
+  setMessage("");
 
   const totalTime =
     isRunning && startTime !== null
@@ -96,19 +104,51 @@ const handleFinish = () => {
   const durationMinutes = Math.floor(totalTime / 60000);
 
   if (durationMinutes < 1) {
-    alert("Estude pelo menos um minuto para salvar a sessão.");
+    setSessionError(
+      "Estude pelo menos um minuto para salvar a sessão."
+    );
     return;
   }
 
-const sessionData = {
-  subject_id: selectedSubject.id,
-  duration_minutes: durationMinutes,
-  studied_at: new Date().toISOString(),
-  notes: notes.trim() || null
-};
+  setAccumulatedTime(totalTime);
+  setElapsedSeconds(Math.floor(totalTime / 1000));
+  setIsRunning(false);
+  setStartTime(null);
 
-  resetTimer();
-};
+  setSaving(true);
+
+  const sessionData = {
+    subject_id: selectedSubject.id,
+    duration_minutes: durationMinutes,
+    studied_at: new Date().toISOString(),
+    notes: notes.trim() || null
+  };
+
+  try {
+   console.log("Dados enviados:", sessionData);
+
+const result = await createStudySession(sessionData);
+
+console.log("Resposta do Supabase:", result);
+    resetTimer();
+
+    setMessage("Sessão de estudo salva com sucesso!");
+
+    setTimeout(() => {
+      setMessage("");
+    }, 3000);
+
+  } catch (err) {
+    console.error(err);
+
+    setSessionError(
+      "Não foi possível salvar a sessão. Tente novamente."
+    );
+
+  } finally {
+    setSaving(false);
+  }
+}
 
 const resetTimer = () => {
   setElapsedSeconds(0);
@@ -148,7 +188,26 @@ const resetTimer = () => {
           onPause={handlePause}
           onFinish={handleFinish}
           onCancel={handleCancel}
+          saving={saving}
         />
+
+        {message && (
+          <p
+            role="status"
+            className="text-sm text-green-600 text-center"
+          >
+            {message}
+          </p>
+        )}
+
+        {sessionError && (
+          <p
+            role="alert"
+            className="text-sm text-red-500 text-center"
+          >
+            {sessionError}
+          </p>
+        )}
         <TimerNotes notes={notes} setNotes={setNotes} />
 
       </div>

@@ -27,6 +27,8 @@ export const getDashboardSumary = async () =>{
   if (subjects.error) throw subjects.error;
   if (tasks.error) throw tasks.error;
   if (sessions.error) throw sessions.error;
+  
+
 
   return {
     totalSubjects: subjects.count ?? 0,
