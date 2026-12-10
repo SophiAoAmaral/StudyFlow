@@ -1,8 +1,9 @@
 import React from 'react'
-import { Outlet, NavLink } from "react-router";
+import { Outlet, NavLink , Link} from "react-router";
 import { useState } from 'react';
 import { Menu, X } from "lucide-react";
 import { TimerProvider } from '../../contexts/TimerContext';
+import { ActiveTimer } from '../ActiveTimer';
 
 export const MainLayout = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -19,7 +20,7 @@ export const MainLayout = () => {
         className={`fixed inset-y-0 left-0 z-50  w-60 shrink-0 bg-white border-r border-gray-200 p-5 overflow-y-auto transition-transform duration-300 md:static md:translate-x-0 ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex items-center justify-between gap-4">
-          <img src="/logo.png" alt="StudyFlow" className="w-36" />
+          <Link to='/dashboard'><img src="/logo.png" alt="StudyFlow" className="w-36" /></Link>
 
           <button
             type="button"
@@ -83,18 +84,17 @@ export const MainLayout = () => {
             Calendario
           </NavLink>
 
-          <NavLink
-            to="/estatisticas"
-            className={({ isActive }) =>
-              `rounded-lg px-4 py-3 text-sm ${
-                isActive
-                  ? "bg-indigo-50 text-indigo-600 font-semibold"
-                  : "text-gray-600 hover:bg-gray-50"
-              }`
-            }
-          >
-            Estatísticas
-          </NavLink>
+          <button
+          type="button"
+          disabled
+          className="flex items-center gap-2 px-3 py-2 text-xs md:text-sm text-gray-500 cursor-not-allowed"
+        >
+          Estatísticas
+
+          <span className="text-[10px] font-medium text-primary">
+            Em breve
+          </span>
+        </button>
           <NavLink
             to="/cronometro"
             className={({ isActive }) =>
@@ -108,6 +108,7 @@ export const MainLayout = () => {
             Cronometro
           </NavLink>
         </nav>
+        <ActiveTimer/>
       </aside>
 
 <main className="flex-1 min-w-0 w-full bg-primary-100/30">
