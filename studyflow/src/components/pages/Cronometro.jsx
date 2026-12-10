@@ -6,22 +6,37 @@ import { useState, useEffect } from "react";
 import { getSubjects } from "../../services/subjectsService";
 import { TimerSubjectSelector } from './Cronometro/TimerItems/TimerSubjectSelector';
 import { TimerNotes } from './Cronometro/TimerItems/TimerNotes';
-import { createStudySession } from '../../services/studySessionsService';
+import { getStudySessions } from '../../services/studySessionsService';
+import { SessionHistory } from './Cronometro/TimerItems/SessionHistory';
+import { useTimer } from '../../contexts/TimerContext';
 
 export const Cronometro = () => {
+  const { selectedSubject,  setSelectedSubject, elapsedSeconds, isRunning, hasStarted, notes, setNotes, handleStart, handlePause, handleFinish, handleCancel, saving,  message,  sessionError, sessionVersion,
+  } = useTimer();
   const [subjects, setSubjects] = useState([]);
-  const [selectedSubject, setSelectedSubject] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  const [isRunning, setIsRunning] = useState(false);
-  const [hasStarted, setHasStarted] = useState(false);
-  const [startTime, setStartTime] = useState(null);
-  const [accumulatedTime, setAccumulatedTime] = useState(0);
-  const [notes, setNotes] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState("");
-  const [sessionError, setSessionError] = useState("");
+  const [sessions, setSessions] = useState([]);
+  const [loadingSessions, setLoadingSessions] = useState(true);
+  const [historyError, setHistoryError] = useState("");
+
+  const loadSessions = async () => {
+  try {
+    setLoadingSessions(true);
+    setHistoryError("");
+
+    const data = await getStudySessions();
+
+    setSessions(data);
+
+  } catch (err) {
+    console.error(err);
+    setHistoryError("Não foi possível carregar o histórico.");
+
+  } finally {
+    setLoadingSessions(false);
+  }
+};
 
   const loadSubjects = async () =>{
     try{
@@ -38,126 +53,15 @@ export const Cronometro = () => {
     }
   }
 
-  useEffect(() => {
-    loadSubjects();
-  }, []);
-  useEffect(() => {
-  if (!isRunning || startTime === null) return;
 
-  const interval = setInterval(() => {
-    const currentTime = Date.now();
-    const difference = currentTime - startTime;
-    const totalTime = accumulatedTime + difference;
-    setElapsedSeconds(Math.floor(totalTime / 1000));
-  }, 1000);
 
-  return () => clearInterval(interval);
+useEffect(() => {
+  loadSubjects();
+}, []);
 
-}, [isRunning, startTime, accumulatedTime]);
-
-  const handleStart = () => {
-    if (!selectedSubject || isRunning) return;
-
-    setStartTime(Date.now());
-    setIsRunning(true);
-    setHasStarted(true);
-  };
-
-  const handlePause = () => {
-  if (!isRunning || startTime === null) return;
-
-  const currentTime = Date.now();
-
-  const totalTime =
-    accumulatedTime + (currentTime - startTime);
-
-  setAccumulatedTime(totalTime);
-  setElapsedSeconds(Math.floor(totalTime / 1000));
-
-  setIsRunning(false);
-  setStartTime(null);
-};
- 
-
-const handleCancel = () => {
-  const confirmed = window.confirm(
-    "Deseja cancelar a sessão de estudos?"
-  );
-
-  if (!confirmed) return;
-
-  resetTimer();
-};
-
-const handleFinish = async () => {
-   console.log("Botão finalizar foi acionado");
-  if (!hasStarted || !selectedSubject || saving) return;
-
-  setSessionError("");
-  setMessage("");
-
-  const totalTime =
-    isRunning && startTime !== null
-      ? accumulatedTime + (Date.now() - startTime)
-      : accumulatedTime;
-
-  const durationMinutes = Math.floor(totalTime / 60000);
-
-  if (durationMinutes < 1) {
-    setSessionError(
-      "Estude pelo menos um minuto para salvar a sessão."
-    );
-    return;
-  }
-
-  setAccumulatedTime(totalTime);
-  setElapsedSeconds(Math.floor(totalTime / 1000));
-  setIsRunning(false);
-  setStartTime(null);
-
-  setSaving(true);
-
-  const sessionData = {
-    subject_id: selectedSubject.id,
-    duration_minutes: durationMinutes,
-    studied_at: new Date().toISOString(),
-    notes: notes.trim() || null
-  };
-
-  try {
-   console.log("Dados enviados:", sessionData);
-
-const result = await createStudySession(sessionData);
-
-console.log("Resposta do Supabase:", result);
-    resetTimer();
-
-    setMessage("Sessão de estudo salva com sucesso!");
-
-    setTimeout(() => {
-      setMessage("");
-    }, 3000);
-
-  } catch (err) {
-    console.error(err);
-
-    setSessionError(
-      "Não foi possível salvar a sessão. Tente novamente."
-    );
-
-  } finally {
-    setSaving(false);
-  }
-}
-
-const resetTimer = () => {
-  setElapsedSeconds(0);
-  setAccumulatedTime(0);
-  setIsRunning(false);
-  setHasStarted(false);
-  setStartTime(null);
-  setNotes("");
-};
+useEffect(() => {
+  loadSessions();
+}, [sessionVersion]);
   return (
 
   <div className="flex flex-col gap-6">
@@ -212,9 +116,9 @@ const resetTimer = () => {
 
       </div>
 
-      {/* Futuro histórico de sessões */}
+     
       <div className="bg-white border border-gray-200 rounded-xl p-4 md:p-6">
-
+        <SessionHistory sessions={sessions} loading={loadingSessions} error={historyError}/>
       </div>
 
     </div>

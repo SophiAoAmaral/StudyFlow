@@ -2,10 +2,12 @@ import React from 'react'
 import { Outlet, NavLink } from "react-router";
 import { useState } from 'react';
 import { Menu, X } from "lucide-react";
+import { TimerProvider } from '../../contexts/TimerContext';
 
 export const MainLayout = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   return (
+    <TimerProvider>
     <div className="flex flex-col md:flex-row min-h-screen w-full bg-[#F8F9FC]">
       {isMenuOpen && (
         <div
@@ -137,5 +139,6 @@ export const MainLayout = () => {
 </main>
 
     </div>
+ </TimerProvider>
   );
 }
