@@ -115,11 +115,13 @@ export const MainLayout = () => {
 
   <header className="md:hidden flex items-center justify-between gap-4 bg-white border-b border-gray-200 px-4 py-3">
 
-    <img
-      src="/logo.png"
-      alt="StudyFlow"
-      className="w-32"
-    />
+    <Link to='/dashboard'>
+      <img
+        src="/logo.png"
+        alt="StudyFlow"
+        className="w-32"
+      />
+    </Link>
 
     <button
       type="button"
