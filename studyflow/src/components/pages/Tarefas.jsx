@@ -7,6 +7,7 @@ import { getSubjects } from "../../services/subjectsService";
 import { TaskBoard } from './TaskItems/TaskBoard';
 import { TaskModal } from './TaskItems/TaskModal';
 import { getTasks , updateTaskStatus, deleteTask} from '../../services/taskServices';
+import { useNotifications } from './Notication/NotificationContext';
 
 export const Tarefas = () => {
   const [statusFilter, setStatusFilter] = useState("all");
@@ -20,6 +21,8 @@ export const Tarefas = () => {
   const [initialStatus, setInitialStatus] = useState("pending");
   const [message, setMessage] = useState("");
   const [selectedTask, setSelectedTask] = useState(null);
+  const {refreshNotifications } = useNotifications();
+
   const loadTasks = async () => {
   try {
     setLoading(true);
@@ -121,7 +124,7 @@ const handleMoveTask = async (task, newStatus) => {
 
   try {
     await updateTaskStatus(task.id, newStatus);
-
+    await refreshNotifications();
     await loadTasks();
 
     setMessage(
@@ -153,7 +156,7 @@ const handleDeleteTask = async (task) => {
 
   try {
     await deleteTask(task.id);
-
+    await refreshNotifications();
     await loadTasks();
 
     setMessage("Tarefa excluída com sucesso!");

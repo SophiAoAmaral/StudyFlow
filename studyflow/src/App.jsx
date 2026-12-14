@@ -10,6 +10,8 @@ import { Tarefas } from "./components/pages/Tarefas"
 import { Calendario } from "./components/pages/Calendario"
 import { Estatisticas } from "./components/pages/Estatisticas"
 import { Cronometro } from "./components/pages/Cronometro"
+import { ForgotPassword } from "./components/pages/ForgotPassword"
+import { ResetPassword } from "./components/pages/ResetPassword"
 
 
 function App() {
@@ -21,6 +23,8 @@ function App() {
       <Route element={<AuthLayout/>}>
         <Route path="/" element={<Login/>}/>
         <Route path="/cadastro" element={<Cadastro/>}/>
+        <Route path="/esquecisenha" element={<ForgotPassword/>} />
+        <Route path="/reset-password" element={<ResetPassword />} />
       </Route>
 
       <Route element={<ProtectedRoute/>}>

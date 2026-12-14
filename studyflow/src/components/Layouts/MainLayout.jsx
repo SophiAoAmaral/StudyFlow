@@ -4,11 +4,13 @@ import { useState } from 'react';
 import { Menu, X } from "lucide-react";
 import { TimerProvider } from '../../contexts/TimerContext';
 import { ActiveTimer } from '../ActiveTimer';
+import { NotificationProvider } from '../pages/Notication/NotificationContext';
 
 export const MainLayout = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   return (
     <TimerProvider>
+      <NotificationProvider>
     <div className="flex flex-col md:flex-row min-h-screen w-full bg-[#F8F9FC]">
       {isMenuOpen && (
         <div
@@ -142,6 +144,7 @@ export const MainLayout = () => {
 </main>
 
     </div>
+    </NotificationProvider>
  </TimerProvider>
   );
 }

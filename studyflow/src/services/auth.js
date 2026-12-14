@@ -33,3 +33,32 @@ export async function logout() {
      if (error) throw error;
 }
 
+
+export const forgotPassword = async (email) => {
+  const { data, error } = await supabase.auth.resetPasswordForEmail(
+    email,
+    {
+      redirectTo: `${window.location.origin}/reset-password`
+    }
+  );
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+};
+
+
+
+export const resetPassword = async (password) => {
+  const { data, error } = await supabase.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+};

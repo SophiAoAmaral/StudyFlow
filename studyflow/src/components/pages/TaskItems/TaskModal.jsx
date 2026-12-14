@@ -2,6 +2,7 @@ import React from "react";
 import { X } from "lucide-react";
 import { useState } from "react";
 import {createTask, updateTask, updateTaskStatus} from "../../../services/taskServices"
+import { useNotifications } from "../Notication/NotificationContext";
 
 export const TaskModal = ({task, onClose, subjects, initialStatus, onSuccess, initialDueDate = "" }) => {
     const [title, setTitle] = useState(task?.title ?? "");
@@ -31,6 +32,7 @@ export const TaskModal = ({task, onClose, subjects, initialStatus, onSuccess, in
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const isEditing = Boolean(task);
+    const {refreshNotifications } = useNotifications()
 
 const handleSubmit = async (e) => {
   e.preventDefault();
@@ -66,7 +68,7 @@ const handleSubmit = async (e) => {
     } else {
       await createTask(taskData);
     }
-
+    await refreshNotifications();
     await onSuccess();
     onClose();
 

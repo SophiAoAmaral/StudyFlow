@@ -2,25 +2,14 @@ import React from 'react'
 import { useState, useEffect } from "react";
 import { Bell } from "lucide-react";
 import { getNotifications } from '../../../services/notificationService';
-import { NotificationDropdown } from './NotificationDropdown';
+import { useNotifications } from './NotificationContext';
 
 export const Notification = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [notifications, setNotifications] = useState([]);
+  const { notifications } = useNotifications();
 
 
 
-  useEffect(()=>{
-    const loadNotifications = async () =>{
-        try{
-            const data = await getNotifications();
-            setNotifications(data);
-        }catch(err){
-            console.error("Erro nas notificações:", error);
-        }
-    }
-    loadNotifications()
-  })
   return (
     <div className="relative">
 

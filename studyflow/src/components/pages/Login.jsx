@@ -1,7 +1,7 @@
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { login, register } from '../../services/auth';
-import { useNavigate, Link } from 'react-router';
+import { useNavigate, Link, useLocation } from 'react-router';
 
 export const Login = () => {
         const [email, setEmail] = useState("");
@@ -10,7 +10,11 @@ export const Login = () => {
         const [message, setMessage] = useState("");
         const [loading, setLoading] = useState(false);
         const navigate = useNavigate();
-        const [showPassword, setShowPassword] = useState(false)
+        const [showPassword, setShowPassword] = useState(false);
+        const location = useLocation();
+        const [successMessage, setSuccessMessage] = useState(
+            location.state?.message || ""
+          );
     
         async function handleSubmit(e) {
           e.preventDefault();
@@ -30,6 +34,22 @@ export const Login = () => {
             setLoading(false);
           }
         }
+
+        useEffect(() => {
+          if (!successMessage) return;
+
+          const timer = setTimeout(() => {
+            setSuccessMessage("");
+
+            navigate(location.pathname, {
+              replace: true,
+              state: null
+            });
+          }, 5000);
+
+          return () => clearTimeout(timer);
+
+        }, [successMessage, navigate, location.pathname]);
     
   return (
     <main className="md:mt-20 md:ml-20 mt-5 flex flex-col gap-5  md:w-[400px]">
@@ -38,6 +58,11 @@ export const Login = () => {
         <p className="text-lg text-black/50 mt-3 text-center md:text-start">
           Que bom ter você de volta. Continue de onde parou.
         </p>
+        {successMessage && (
+          <div className="bg-green-50 border border-green-200 text-green-700 rounded-lg p-3 my-4 text-sm">
+            {successMessage}
+          </div>
+        )}
         <div className="flex flex-col gap-3 md:mt-8">
           <div className="flex flex-col">
             <label htmlFor="email">Email</label>

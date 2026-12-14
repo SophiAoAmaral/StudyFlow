@@ -32,7 +32,9 @@ export const Cadastro = () => {
             await supabase.auth.signOut();
           }
 
-          navigate("/", { replace: true });
+          navigate("/",{ replace: true , state: {
+            message: "Conta criada com sucesso! Verifique seu e-mail."
+          }});
         }
       } catch (err) {
         if (err.message === "User already registered") {
