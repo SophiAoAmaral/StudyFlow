@@ -5,6 +5,7 @@ import { useNavigate, Link } from 'react-router';
 
 export const Login = () => {
         const [email, setEmail] = useState("");
+        const [error, setError] = useState("")
         const [password, setPassword] = useState("");
         const [message, setMessage] = useState("");
         const [loading, setLoading] = useState(false);
@@ -20,7 +21,11 @@ export const Login = () => {
             const data = await login(email, password);
             navigate("/dashboard", { replace: true });
           } catch (err) {
-            setError(err.message || "E-mail ou senha incorretos.");
+            setError( "E-mail ou senha incorretos.");
+            setTimeout(()=>{
+              setError("")
+            },3000)
+           
           } finally {
             setLoading(false);
           }
@@ -73,6 +78,8 @@ export const Login = () => {
             </div>
           </div>
           <p>{message}</p>
+          {error && <p className='text-center text-red-600 font-bold'>{error}</p> }
+          
           <label className="flex items-center gap-3 cursor-pointer">
             <input
               type="checkbox"

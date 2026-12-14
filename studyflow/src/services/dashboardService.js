@@ -242,6 +242,11 @@ export const getUpcomingTasks = async () => {
   if (authError || !user) {
     throw new Error("Usuário não autenticado");
   }
+  const tomorrow = new Date();
+
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  const tomorrowKey = tomorrow.toLocaleDateString("sv-SE");
 
   const { data, error } = await supabase
     .from("tasks")
@@ -251,6 +256,7 @@ export const getUpcomingTasks = async () => {
     )
     .eq("user_id", user.id)
     .neq("status", "completed")
+    .gte("due_date", tomorrowKey)
     .order("due_date", { ascending: true })
     .limit(4);
 

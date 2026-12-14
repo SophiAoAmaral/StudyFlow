@@ -5,6 +5,7 @@ import { StudyChart } from './DashBoardItems/StudyChart';
 import { WeeklyGoals } from './DashBoardItems/WeeklyGoals';
 import { UpcomingTasks } from './DashBoardItems/UpcomingTasks';
 import { StudySession } from './DashBoardItems/StudySession';
+import { TodayAgenda } from './DashBoardItems/TodayAgenda';
 
 
 
@@ -16,7 +17,7 @@ export const Dashboard = () => {
 
         <section className='grid md:grid-cols-[70%_auto] gap-5 mt-10'>
           <StudyChart/>
-          <WeeklyGoals/>
+          <TodayAgenda/>
 
           <UpcomingTasks/>
           <StudySession/>

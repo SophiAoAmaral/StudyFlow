@@ -3,7 +3,7 @@ import { X } from "lucide-react";
 import { useState } from "react";
 import {createTask, updateTask, updateTaskStatus} from "../../../services/taskServices"
 
-export const TaskModal = ({task, onClose, subjects, initialStatus, onSuccess }) => {
+export const TaskModal = ({task, onClose, subjects, initialStatus, onSuccess, initialDueDate = "" }) => {
     const [title, setTitle] = useState(task?.title ?? "");
     const [description, setDescription] = useState(
     task?.description ?? ""
@@ -12,8 +12,9 @@ export const TaskModal = ({task, onClose, subjects, initialStatus, onSuccess }) 
     task?.subject_id ?? ""
     );
     const [dueDate, setDueDate] = useState(
-    task?.due_date?.slice(0, 10) ?? ""
+      task?.due_date?.slice(0, 10) || initialDueDate
     );
+
       const validStatuses = [
       "pending",
       "in_progress",
