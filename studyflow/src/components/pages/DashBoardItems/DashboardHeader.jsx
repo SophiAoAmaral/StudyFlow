@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from '../../../services/supabase';
 import { Bell, Plus } from "lucide-react";
 import { useNavigate } from 'react-router';
+import { Notification } from '../Notication/Notification';
 
 
 export const DashboardHeader = () => {
@@ -52,13 +53,7 @@ export const DashboardHeader = () => {
 
                <div className="flex flex-row items-center gap-3 justify-center m-auto md:m-0">
        
-                <button
-                  type="button"
-                  aria-label="Notificações"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 bg-white hover:bg-gray-50"
-                >
-                  <Bell size={18} />
-                </button>
+                <Notification/>
                 <button
                   type="button"
                   onClick={() => navigate("/tarefas")}
