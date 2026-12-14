@@ -43,7 +43,7 @@ export const Notification = () => {
                 : notifications.length}
 
             </span>
-)}
+        )}
       </button>
 
      {isOpen && (
