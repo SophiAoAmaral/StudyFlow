@@ -98,7 +98,7 @@ if (!isRecovery && !loading) {
       </p>
 
       <Link
-        to="/forgot-password"
+        to="/esquecisenha"
         className="text-primary font-medium"
       >
         Solicitar novo link
