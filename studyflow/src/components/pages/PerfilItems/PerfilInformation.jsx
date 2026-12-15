@@ -86,7 +86,6 @@ export const PerfilInformation = ({ profile }) => {
 
       </div>
 
-      {/* Avatar e informações do usuário */}
 
       <div className="flex items-center gap-4 py-6 border-b border-gray-100">
 
@@ -182,7 +181,7 @@ export const PerfilInformation = ({ profile }) => {
               id="institution"
               name="institution"
               className="input w-full"
-              placeholder="Ex: PUCRS"
+              placeholder="Ex: USP"
               value={institution}
               onChange={(e) => setInstitution(e.target.value)}
             />

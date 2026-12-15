@@ -131,7 +131,7 @@ export const MainLayout = () => {
         
         <ActiveTimer/>
 
-        <div className="mt-52 md:mt-115 p-3 border-t border-gray-200 ">
+        <div className="mt-93 md:mt-115 p-3 border-t border-gray-200 ">
           <button
             type="button"
             onClick={handleLogout}

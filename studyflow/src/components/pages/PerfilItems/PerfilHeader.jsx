@@ -3,7 +3,7 @@ import { UserRound } from "lucide-react";
 
 export const PerfilHeader = () => {
   return (
-    <div  className="flex flex-col items-center gap-4 text-center">
+    <div  className="flex flex-col items-center gap-4 text-center mb-5">
         <div className="flex items-center justify-center w-12 h-12 bg-indigo-50 rounded-xl">
             <UserRound size={30} className="text-primary"/>
         </div>

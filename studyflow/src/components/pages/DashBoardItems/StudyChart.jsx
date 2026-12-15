@@ -19,6 +19,26 @@ export const StudyChart = () => {
     };
     loadStudyHours();
   }, []);
+
+  const maxHours = Math.max(2, ...data.map((item) => item.hours));
+
+  const maxAxis = Math.ceil(maxHours / 0.5) * 0.5;
+
+  const ticks = Array.from(
+    { length: maxAxis / 0.5 + 1 },
+    (_, index) => index * 0.5
+  );
+
+  const formatTime = (value) => {
+  const hours = Math.floor(value);
+  const minutes = Math.round((value % 1) * 60);
+
+  if (value === 0) return "0";
+  if (hours === 0) return `${minutes}min`;
+  if (minutes === 0) return `${hours}h`;
+
+  return `${hours}h${minutes}`;
+};
   return (
     <article className="bg-white rounded-xl border border-gray-200 p-5">
       <h2 className="text-xl font-bold">Horas estudadas por dia</h2>
@@ -32,10 +52,12 @@ export const StudyChart = () => {
               fontSize={12}
             />
             <YAxis
+              domain={[0, maxAxis]}
+              ticks={ticks}
+              tickFormatter={formatTime}
               axisLine={false}
               tickLine={false}
-              fontSize={12}
-              tickFormatter={(value) => `${value}h`}
+              width={50}
             />
             <Tooltip
               formatter={(value) => {
