@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { PerfilHeader } from './PerfilItems/PerfilHeader'
 import { getProfile } from '../../services/profileServices';
+import { PerfilInformation } from './PerfilItems/PerfilInformation';
 
 export const Perfil = () => {
   const [profile, setProfile] = useState(null);
@@ -27,6 +28,7 @@ export const Perfil = () => {
   return (
     <div>
         <PerfilHeader/>
+        <PerfilInformation profile={profile}/>
     </div>
   )
 }

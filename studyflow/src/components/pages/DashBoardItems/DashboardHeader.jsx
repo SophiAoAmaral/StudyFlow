@@ -39,6 +39,15 @@ export const DashboardHeader = () => {
             month: "long",
           }).format(new Date());
 
+          
+      const initials = nome
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((word) => word.charAt(0))
+        .join("")
+        .toUpperCase();
+
 
           return (
             <header className='flex flex-wrap gap-4 justify-between items-center text-center md:text-start'>
@@ -65,9 +74,9 @@ export const DashboardHeader = () => {
 
                 <Link
                   to="/perfil"
-                  className=" rounded-[50%] py-2  px-2 text-xl bg-primary/25 hover:bg-primary/15 text-primary"
+                  className=" rounded-[50%] px-4 py-2 text-xl bg-primary/25 hover:bg-primary/15 text-primary"
           >
-            SO
+           {initials}
           </Link>
               </div>
 
