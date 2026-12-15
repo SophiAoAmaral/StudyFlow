@@ -40,20 +40,15 @@ export const logout = async () => {
 
 
 export const forgotPassword = async (email) => {
-  const { data, error } = await supabase.auth.resetPasswordForEmail(
-    email,
-    {
-      redirectTo: `${window.location.origin}/reset-password`
-    }
-  );
+  const { data, error } =
+    await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`
+    });
 
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
 
   return data;
 };
-
 
 
 export const resetPassword = async (password) => {

@@ -1,6 +1,6 @@
 import { Cadastro } from "./components/pages/Cadastro"
 import { Login } from "./components/pages/Login"
-import {BrowserRouter, Route, Routes} from 'react-router'
+import {HashRouter, Route, Routes} from 'react-router'
 import {AuthLayout} from './components/Layouts/AuthLayout'
 import { ProtectedRoute } from "./components/ProtectedRoute"
 import { MainLayout } from "./components/Layouts/MainLayout"
@@ -13,13 +13,16 @@ import { Cronometro } from "./components/pages/Cronometro"
 import { ForgotPassword } from "./components/pages/ForgotPassword"
 import { ResetPassword } from "./components/pages/ResetPassword"
 import { Perfil } from "./components/pages/Perfil"
+import { RecoveryRedirect } from "./components/pages/RecoveryRedirect"
 
 
 function App() {
   
 
   return (
-    <BrowserRouter>
+    <HashRouter>
+
+    <RecoveryRedirect/>
     <Routes>
       <Route element={<AuthLayout/>}>
         <Route path="/" element={<Login/>}/>
@@ -45,7 +48,7 @@ function App() {
 
   
       
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 

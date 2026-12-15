@@ -36,7 +36,7 @@ export const MainLayout = () => {
         className={`fixed inset-y-0 left-0 z-50  w-60 shrink-0 bg-white border-r border-gray-200 p-5 overflow-y-auto transition-transform duration-300 md:static md:translate-x-0 ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex items-center justify-between gap-4">
-          <Link to='/dashboard'><img src="/logo.png" alt="StudyFlow" className="w-36" /></Link>
+          <Link to='/dashboard'><img src={`${import.meta.env.BASE_URL}logo.png`} alt="StudyFlow" className="w-36" /></Link>
 
           <button
             type="button"
