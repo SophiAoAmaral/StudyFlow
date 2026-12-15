@@ -42,14 +42,13 @@ export const logout = async () => {
 export const forgotPassword = async (email) => {
   const { data, error } =
     await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`
+      redirectTo: `${window.location.origin}${window.location.pathname}`
     });
 
   if (error) throw error;
 
   return data;
 };
-
 
 export const resetPassword = async (password) => {
   const { data, error } = await supabase.auth.updateUser({

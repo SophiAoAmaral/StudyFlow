@@ -12,7 +12,7 @@ export const AuthLayout = () => {
   <section className="bg-primary-50 flex ">
     <div className=" md:w-[600px] md:ml-70 md:p-15 p-7 flex flex-col gap-3">
 
-      <img src="/logo.png" alt="logo-studyflow" className='w-70 self-center md:self-start'/>
+      <img src={`${import.meta.env.BASE_URL}logo.png`} alt="logo-studyflow" className='w-70 self-center md:self-start'/>
 
       <span className='text-primary font-bold text-sm '>Organização de estudos para quem quer constância</span>
 
