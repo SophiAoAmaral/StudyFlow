@@ -151,7 +151,7 @@ export const MainLayout = () => {
 
     <Link to='/dashboard'>
       <img
-        src="/logo.png"
+        src={`${import.meta.env.BASE_URL}logo.png`}
         alt="StudyFlow"
         className="w-32"
       />
