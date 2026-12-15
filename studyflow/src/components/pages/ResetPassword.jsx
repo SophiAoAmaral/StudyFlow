@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useLocation  } from "react-router";
 import { LockKeyhole, ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 import { resetPassword } from "../../services/auth";
@@ -15,6 +15,7 @@ export const ResetPassword = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const navigate = useNavigate();
+    const location = useLocation();
     
 
     async function handleSubmit(e) {
@@ -56,28 +57,25 @@ export const ResetPassword = () => {
           setLoading(false);
         }
     };
+useEffect(() => {
+  const checkRecovery = async () => {
+    try {
+      const { data, error } = await supabase.auth.getUser();
 
-    useEffect(() => {
-        const { data: { subscription } } =
-            supabase.auth.onAuthStateChange((event, session) => {
+      if (error) throw error;
 
-            if (event === "PASSWORD_RECOVERY" && session) {
-                setIsRecovery(true);
-                setCheckingSession(false);
-            }
+      setIsRecovery(
+        Boolean(location.state?.recovery && data.user)
+      );
+    } catch {
+      setIsRecovery(false);
+    } finally {
+      setCheckingSession(false);
+    }
+  };
 
-            if (event === "INITIAL_SESSION") {
-                setCheckingSession(false);
-            }
-
-            if (event === "SIGNED_OUT") {
-                setIsRecovery(false);
-            }
-            });
-
-        return () => subscription.unsubscribe();
-
-        }, []);
+  checkRecovery();
+}, [location.state]);
 
  if (checkingSession) {
   return (
