@@ -11,6 +11,9 @@ export const ResetPassword = () => {
     const [confirmPassword, setConfirmPassword] = useState("");
     const [isRecovery, setIsRecovery] = useState(false);
     const [checkingSession, setCheckingSession] = useState(true);
+    const [message, setMessage] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const navigate = useNavigate();
     
 
@@ -29,17 +32,28 @@ export const ResetPassword = () => {
             setError("As senhas não coincidem.");
             return;
         }
-        try{
-        await resetPassword(password);
-        const { error } = await supabase.auth.signOut({
-        scope: "local"
-        });
+        try {
+          await resetPassword(password);
 
-        if (error) throw error;
-        }catch(err){
-            setError("Não foi possível redefinir sua senha. Tente novamente.");
-        }finally{
-            setLoading(false);
+          const { error } = await supabase.auth.signOut({
+            scope: "local"
+          });
+
+          if (error) throw error;
+
+          navigate("/", {
+            replace: true,
+            state: {
+              message: "Senha redefinida com sucesso!"
+            }
+          });
+
+        } catch (err) {
+          console.error(err);
+          setError("Não foi possível redefinir sua senha.");
+
+        } finally {
+          setLoading(false);
         }
     };
 
@@ -73,7 +87,7 @@ export const ResetPassword = () => {
   );
 }
 
-if (!isRecovery) {
+if (!isRecovery && !loading) {
   return (
     <div className="flex flex-col items-center gap-4 mt-10">
 
@@ -117,17 +131,23 @@ if (!isRecovery) {
           Nova senha
         </label>
 
-        <input
-          type="password"
-          id="password"
-          placeholder="Digite sua nova senha"
-          autoComplete="new-password"
-          className="input"
-          minLength={8}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}      
-          required
-        />
+        <div className="flex items-center border border-line-strong py-2 px-4 rounded-lg focus-within:border-primary">
+              <input
+                type={showPassword ? "text" : "password"}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-[100%] w-full outline-0"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="text-xs font-semibold"
+                aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+              >
+                {showPassword ? "Ocultar" : "Mostrar"}
+              </button>
+            </div>
 
         <p className="text-xs text-gray-500 mt-2">
           A senha deve possuir pelo menos 8 caracteres.
@@ -137,20 +157,27 @@ if (!isRecovery) {
           Confirmar nova senha
         </label>
 
-        <input
-          type="password"
-          id="confirmPassword"
-          placeholder="Confirme sua nova senha"
-          autoComplete="new-password"
-          className="input"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          required
-        />
+         <div className="flex items-center border border-line-strong py-2 px-4 rounded-lg focus-within:border-primary">
+              <input
+                type={showConfirmPassword ? "text" : "password"}
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="w-[100%] w-full outline-0"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                className="text-xs font-semibold"
+                aria-label={showConfirmPassword ? "Ocultar senha" : "Mostrar senha"}
+              >
+                {showConfirmPassword ? "Ocultar" : "Mostrar"}
+              </button>
+            </div>
 
         <button
           type="submit"
-          className="bg-primary text-white rounded-lg py-3 mt-4 font-medium"
+          className="bg-primary text-white rounded-lg py-3 mt-4 font-medium cursor-pointer"
         >
           Redefinir senha
         </button>

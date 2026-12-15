@@ -37,8 +37,7 @@ export const TaskFilters = ({
   return (
      <section className="w-full mt-6">
 
-      {/* Filtros por status */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 items-center justify-center">
 
         {options.map((option) => (
           <button

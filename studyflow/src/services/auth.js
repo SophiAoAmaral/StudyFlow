@@ -28,10 +28,15 @@ export async function login(email,password) {
 }
 
 
-export async function logout() {
-     const { error } = await supabase.auth.signOut();
-     if (error) throw error;
-}
+export const logout = async () => {
+  const { error } = await supabase.auth.signOut({
+    scope: "local"
+  });
+
+  if (error) {
+    throw error;
+  }
+};
 
 
 export const forgotPassword = async (email) => {

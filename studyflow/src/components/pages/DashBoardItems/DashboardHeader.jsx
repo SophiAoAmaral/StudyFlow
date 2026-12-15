@@ -2,7 +2,7 @@ import React from 'react'
 import { useEffect, useState } from "react";
 import { supabase } from '../../../services/supabase';
 import { Bell, Plus } from "lucide-react";
-import { useNavigate } from 'react-router';
+import { Link, NavLink, useNavigate } from 'react-router';
 import { Notification } from '../Notication/Notification';
 
 
@@ -62,6 +62,13 @@ export const DashboardHeader = () => {
                   <Plus size={17} />
                   Nova tarefa
                 </button>
+
+                <Link
+                  to="/perfil"
+                  className=" rounded-[50%] py-2  px-2 text-xl bg-primary/25 hover:bg-primary/15 text-primary"
+          >
+            SO
+          </Link>
               </div>
 
    

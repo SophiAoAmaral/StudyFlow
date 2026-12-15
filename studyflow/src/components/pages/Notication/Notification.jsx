@@ -1,17 +1,39 @@
 import React from 'react'
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Bell } from "lucide-react";
 import { getNotifications } from '../../../services/notificationService';
 import { useNotifications } from './NotificationContext';
+import { NotificationDropdown } from './NotificationDropdown';
 
 export const Notification = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { notifications } = useNotifications();
+  const notificationRef = useRef(null);
+
+  useEffect(() => {
+  if (!isOpen) return;
+
+  const handleClickOutside = (event) => {
+    if (
+      notificationRef.current &&
+      !notificationRef.current.contains(event.target)
+    ) {
+      setIsOpen(false);
+    }
+  };
+
+  document.addEventListener("mousedown", handleClickOutside);
+
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+
+}, [isOpen]);
 
 
 
   return (
-    <div className="relative">
+    <div className="relative" ref={notificationRef}>
 
       <button
         type="button"

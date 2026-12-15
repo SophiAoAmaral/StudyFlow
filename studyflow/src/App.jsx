@@ -12,6 +12,7 @@ import { Estatisticas } from "./components/pages/Estatisticas"
 import { Cronometro } from "./components/pages/Cronometro"
 import { ForgotPassword } from "./components/pages/ForgotPassword"
 import { ResetPassword } from "./components/pages/ResetPassword"
+import { Perfil } from "./components/pages/Perfil"
 
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
         <Route path="/cadastro" element={<Cadastro/>}/>
         <Route path="/esquecisenha" element={<ForgotPassword/>} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        
       </Route>
 
       <Route element={<ProtectedRoute/>}>
@@ -35,7 +37,7 @@ function App() {
         <Route path="/calendario" element={<Calendario/>}/>
         <Route path="/estatisticas" element={<Estatisticas/>}/>
         <Route path="/cronometro" element={<Cronometro/>} />
-      
+        <Route path="/perfil" element={<Perfil/>} />
       </Route>
       </Route>
 

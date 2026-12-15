@@ -1,13 +1,27 @@
 import React from 'react'
-import { Outlet, NavLink , Link} from "react-router";
+import { Outlet, NavLink , Link, useNavigate} from "react-router";
 import { useState } from 'react';
-import { Menu, X } from "lucide-react";
+import { Menu, X , LogOut} from "lucide-react";
 import { TimerProvider } from '../../contexts/TimerContext';
 import { ActiveTimer } from '../ActiveTimer';
 import { NotificationProvider } from '../pages/Notication/NotificationContext';
+import { logout } from '../../services/auth';
 
 export const MainLayout = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogout = async () =>{
+    try{
+      await logout();
+      navigate("/", {
+        replace: true
+      })
+    }catch(err){
+      console.error(err);
+      alert("Não foi possivel sair da sua conta")
+    }
+  }
   return (
     <TimerProvider>
       <NotificationProvider>
@@ -109,8 +123,26 @@ export const MainLayout = () => {
           >
             Cronometro
           </NavLink>
+
+          
         </nav>
+
+
+        
         <ActiveTimer/>
+
+        <div className="mt-52 md:mt-115 p-3 border-t border-gray-200 ">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="flex items-center gap-3 w-full px-4 py-3 text-sm font-medium text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+          >
+            <LogOut size={20} />
+
+            Sair da conta
+          </button>
+        </div>
+        
       </aside>
 
 <main className="flex-1 min-w-0 w-full bg-primary-100/30">
@@ -142,6 +174,7 @@ export const MainLayout = () => {
   </div>
 
 </main>
+
 
     </div>
     </NotificationProvider>

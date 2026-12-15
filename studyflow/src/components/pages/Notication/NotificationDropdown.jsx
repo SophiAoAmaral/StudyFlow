@@ -20,7 +20,7 @@ export const NotificationDropdown = ({ notifications = [] }) => {
         }
   };
  return (
-  <div className="absolute right-0 top-full mt-3 w-80 max-w-[calc(100vw-2rem)] bg-white border border-gray-200 rounded-xl shadow-lg z-50">
+  <div className="absolute md:-left-70 -left-17 md: right-0 top-full mt-3 w-80 max-w-[calc(100vw-2rem)] bg-white border border-gray-200 rounded-xl shadow-lg z-50">
 
     <div className="flex items-center justify-between  p-4 border-b border-gray-100">
 
@@ -58,7 +58,7 @@ export const NotificationDropdown = ({ notifications = [] }) => {
           return (
             <div
               key={notification.id}
-              className="flex items-start gap-3 p-4 border-b border-gray-100 hover:bg-gray-50" >
+              className="flex items-start gap-3 p-4 border-b border-gray-100 hover:bg-gray-50 " >
 
               <div className={`p-2 rounded-lg
                 ${style.background} ${style.color}`}>
